@@ -1,0 +1,6 @@
+{
+  "name": "Malam Tahun Baru",
+  "description": "Game 3D perayaan Malam Tahun Baru: main kembang api, petasan, kembang api besar dengan POV tangan & suara realistis, plus game memasak sate, BBQ, ikan bakar, dan jagung bakar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
