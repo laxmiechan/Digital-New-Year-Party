@@ -6,6 +6,10 @@ Celebrate the countdown to midnight from your browser. Digital New Year Party is
 
 > Two ways to celebrate. One virtual New Year's Eve.
 
+### [▶ Play the Game — Free Online](https://laxmiechan.github.io/Digital-New-Year-Party/)
+
+Open the link in a modern browser with WebGL 2 support. No installation or GitHub account is required to play. Each player has their own session; the game does not currently support shared real-time multiplayer.
+
 ## ✨ Game modes
 
 ### 🎇 Main Kembang Api — Fireworks
@@ -57,27 +61,28 @@ The game saves best scores, BBQ stars, and sound preferences in browser local st
 
 ## 🚀 Run locally
 
-You'll need a recent supported version of Node.js (22.12+ recommended), npm, and Git.
+You'll need Git, Node.js 24 (recommended), and [Bun](https://bun.sh/). The repository includes a Bun lockfile for reproducible dependencies.
 
 ```bash
 git clone https://github.com/laxmiechan/Digital-New-Year-Party.git
 cd Digital-New-Year-Party
-npm install
-npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in a modern browser with WebGL support. Select **Main Kembang Api** or **Dapur Bakar** from the title screen.
+Open [http://localhost:3000](http://localhost:3000) in a modern browser with WebGL 2 support. Select **Main Kembang Api** or **Dapur Bakar** from the title screen.
 
 ### Development commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the Vite development server on port 3000 |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run the TypeScript type checker |
+| `bun run dev` | Start the Vite development server on port 3000 |
+| `bun run build` | Create a production build in `dist/` |
+| `bun run preview` | Preview the production build locally |
+| `bun run lint` | Run the TypeScript type checker |
+| `bun test` | Run game rules tests |
 
-For deployment, build the project and host the generated `dist/` directory. If hosting under a subpath (such as a GitHub Pages project site), verify Vite's base path and asset URLs before publishing.
+The public game is deployed via GitHub Pages. The GitHub Actions workflow type-checks, tests, and builds the project with the correct base path before publishing `dist/`. Changes pushed to `main` trigger a new deployment.
 
 ## 📁 Project structure
 

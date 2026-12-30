@@ -34,14 +34,22 @@ export default function App() {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<GameEngine | null>(null);
   const [snap, setSnap] = useState<HudSnapshot>(INITIAL_SNAPSHOT);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     const el = mountRef.current;
     if (!el) return;
 
-    const engine = new GameEngine(el, (next) => {
-      setSnap(next);
-    });
+    let engine: GameEngine;
+    try {
+      engine = new GameEngine(el, (next) => {
+        setSnap(next);
+      });
+    } catch (error) {
+      console.error('Unable to initialize the 3D game:', error);
+      setLoadFailed(true);
+      return;
+    }
     engineRef.current = engine;
 
     const params = new URLSearchParams(window.location.search);
@@ -55,6 +63,24 @@ export default function App() {
       engineRef.current = null;
     };
   }, []);
+
+  if (loadFailed) {
+    return (
+      <main className="min-h-screen w-full bg-[#090d1a] text-[#fff6e5] flex items-center justify-center p-6">
+        <section role="alert" className="max-w-md text-center rounded-2xl border border-[#f5b841]/40 bg-white/5 p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#f5b841]">Digital New Year Party</p>
+          <h1 className="mt-3 text-2xl font-bold">Game 3D belum bisa dimuat</h1>
+          <p className="mt-4 text-sm leading-relaxed text-[#e6dfd1]">
+            Game ini memerlukan WebGL 2. Coba buka dengan Chrome, Safari, atau Firefox terbaru,
+            aktifkan akselerasi grafis jika tersedia, atau gunakan perangkat lain.
+          </p>
+          <button type="button" onClick={() => window.location.reload()} className="mt-6 rounded-xl bg-[#f5b841] px-5 py-3 font-bold text-[#1a1207]">
+            Coba lagi
+          </button>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="relative w-screen h-screen overflow-hidden bg-[#090d1a]">
